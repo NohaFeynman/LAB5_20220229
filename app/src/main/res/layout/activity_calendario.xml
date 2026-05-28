@@ -28,11 +28,14 @@
             android:gravity="center"
             android:layout_marginTop="16dp">
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/buttonMesAnterior"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:text="&lt;" />
+                android:text="‹"
+                android:textSize="22sp"
+                android:textColor="@color/white"
+                app:cornerRadius="24dp" />
 
             <TextView
                 android:id="@+id/textViewMesActual"
@@ -45,11 +48,14 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/buttonMesSiguiente"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:text="&gt;" />
+                android:text="›"
+                android:textSize="22sp"
+                android:textColor="@color/white"
+                app:cornerRadius="24dp" />
 
         </LinearLayout>
 

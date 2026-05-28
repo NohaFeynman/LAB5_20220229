@@ -4,7 +4,6 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -12,9 +11,12 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.lab5_20220229.R;
 import com.example.lab5_20220229.models.Evento;
+import com.example.lab5_20220229.utils.FechaUtils;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.card.MaterialCardView;
 
 import java.util.ArrayList;
-import com.example.lab5_20220229.utils.FechaUtils;
+
 public class EventoAdapter extends RecyclerView.Adapter<EventoAdapter.EventoViewHolder> {
 
     private ArrayList<Evento> listaEventos;
@@ -42,16 +44,22 @@ public class EventoAdapter extends RecyclerView.Adapter<EventoAdapter.EventoView
     @Override
     public void onBindViewHolder(@NonNull EventoViewHolder holder, int position) {
         Evento evento = listaEventos.get(position);
-        if (evento.getPeriodicidad().equals("ANUAL")) {
-            holder.itemView.setBackgroundResource(R.drawable.bg_dia_evento_anual);
-        } else {
-            holder.itemView.setBackgroundResource(R.drawable.bg_dia_evento_unico);
-        }
 
         holder.textViewNombre.setText(evento.getNombre());
 
         holder.textViewFecha.setText(FechaUtils.formatearFecha(evento));
+
         holder.textViewTiempo.setText(FechaUtils.calcularTiempoRestante(evento));
+
+        if (evento.getPeriodicidad().equals("ANUAL")) {
+            holder.cardEvento.setCardBackgroundColor(
+                    context.getColor(R.color.evento_anual_suave)
+            );
+        } else {
+            holder.cardEvento.setCardBackgroundColor(
+                    context.getColor(R.color.evento_unico_suave)
+            );
+        }
 
         holder.buttonEliminar.setOnClickListener(view -> {
             if (listener != null) {
@@ -73,17 +81,23 @@ public class EventoAdapter extends RecyclerView.Adapter<EventoAdapter.EventoView
 
     public static class EventoViewHolder extends RecyclerView.ViewHolder {
 
+        MaterialCardView cardEvento;
+
         TextView textViewNombre;
         TextView textViewFecha;
         TextView textViewTiempo;
-        Button buttonEliminar;
+
+        MaterialButton buttonEliminar;
 
         public EventoViewHolder(@NonNull View itemView) {
             super(itemView);
 
+            cardEvento = (MaterialCardView) itemView;
+
             textViewNombre = itemView.findViewById(R.id.textViewNombre);
             textViewFecha = itemView.findViewById(R.id.textViewFecha);
             textViewTiempo = itemView.findViewById(R.id.textViewTiempo);
+
             buttonEliminar = itemView.findViewById(R.id.buttonEliminar);
         }
     }
