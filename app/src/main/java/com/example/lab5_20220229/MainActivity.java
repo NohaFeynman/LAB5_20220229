@@ -13,6 +13,14 @@ import com.example.lab5_20220229.storage.EventoStorage;
 
 import java.util.ArrayList;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.example.lab5_20220229.utils.NotificacionUtils;
+
+import static android.Manifest.permission.POST_NOTIFICATIONS;
+
+import android.content.pm.PackageManager;
+import android.os.Build;
+
+import androidx.core.app.ActivityCompat;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -26,11 +34,25 @@ public class MainActivity extends AppCompatActivity {
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        NotificacionUtils.crearCanales(this);
+        pedirPermisoNotificaciones();
+
 
         binding.fabAgregar.setOnClickListener(view -> {
             android.content.Intent intent = new android.content.Intent(this, EventoFormActivity.class);
             startActivity(intent);
         });
+    }
+    private void pedirPermisoNotificaciones() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                ActivityCompat.checkSelfPermission(this, POST_NOTIFICATIONS) == PackageManager.PERMISSION_DENIED) {
+
+            ActivityCompat.requestPermissions(
+                    this,
+                    new String[]{POST_NOTIFICATIONS},
+                    101
+            );
+        }
     }
 
     private void cargarEventos() {
@@ -66,6 +88,7 @@ public class MainActivity extends AppCompatActivity {
                 .setTitle("Eliminar evento")
                 .setMessage("¿Deseas eliminar \"" + evento.getNombre() + "\"?")
                 .setPositiveButton("Eliminar", (dialogInterface, i) -> {
+                    NotificacionUtils.cancelarNotificacion(MainActivity.this, evento.getId());
                     EventoStorage.eliminarEvento(MainActivity.this, evento.getId());
                     cargarEventos();
                     Toast.makeText(MainActivity.this, "Evento eliminado", Toast.LENGTH_SHORT).show();

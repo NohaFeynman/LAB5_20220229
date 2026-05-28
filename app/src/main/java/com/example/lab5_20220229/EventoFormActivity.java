@@ -11,7 +11,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.lab5_20220229.databinding.ActivityEventoFormBinding;
 import com.example.lab5_20220229.models.Evento;
 import com.example.lab5_20220229.storage.EventoStorage;
-
+import com.example.lab5_20220229.utils.NotificacionUtils;
 import java.util.Calendar;
 
 public class EventoFormActivity extends AppCompatActivity {
@@ -162,7 +162,8 @@ public class EventoFormActivity extends AppCompatActivity {
             EventoStorage.agregarEvento(this, evento);
             Toast.makeText(this, "Evento guardado", Toast.LENGTH_SHORT).show();
         }
-
+        NotificacionUtils.cancelarNotificacion(this, evento.getId());
+        NotificacionUtils.programarNotificacion(this, evento);
         //Toast.makeText(this, "Evento guardado", Toast.LENGTH_SHORT).show();
         finish();
     }
