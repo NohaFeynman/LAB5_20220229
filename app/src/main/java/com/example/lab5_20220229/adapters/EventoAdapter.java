@@ -42,6 +42,11 @@ public class EventoAdapter extends RecyclerView.Adapter<EventoAdapter.EventoView
     @Override
     public void onBindViewHolder(@NonNull EventoViewHolder holder, int position) {
         Evento evento = listaEventos.get(position);
+        if (evento.getPeriodicidad().equals("ANUAL")) {
+            holder.itemView.setBackgroundResource(R.drawable.bg_dia_evento_anual);
+        } else {
+            holder.itemView.setBackgroundResource(R.drawable.bg_dia_evento_unico);
+        }
 
         holder.textViewNombre.setText(evento.getNombre());
 

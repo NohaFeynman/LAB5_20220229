@@ -42,6 +42,11 @@ public class MainActivity extends AppCompatActivity {
             android.content.Intent intent = new android.content.Intent(this, EventoFormActivity.class);
             startActivity(intent);
         });
+
+        binding.buttonCalendario.setOnClickListener(view -> {
+            android.content.Intent intent = new android.content.Intent(this, CalendarioActivity.class);
+            startActivity(intent);
+        });
     }
     private void pedirPermisoNotificaciones() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&

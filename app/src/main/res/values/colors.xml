@@ -17,4 +17,8 @@
 
     <color name="gris_claro">#E0E0E0</color>
 
+    <color name="evento_unico_suave">#BBDEFB</color>
+    <color name="evento_anual_suave">#C8E6C9</color>
+    <color name="dia_seleccionado">#FFE082</color>
+
 </resources>
