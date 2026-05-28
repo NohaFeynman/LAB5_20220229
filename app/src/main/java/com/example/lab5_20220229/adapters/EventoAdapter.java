@@ -14,7 +14,7 @@ import com.example.lab5_20220229.R;
 import com.example.lab5_20220229.models.Evento;
 
 import java.util.ArrayList;
-
+import com.example.lab5_20220229.utils.FechaUtils;
 public class EventoAdapter extends RecyclerView.Adapter<EventoAdapter.EventoViewHolder> {
 
     private ArrayList<Evento> listaEventos;
@@ -45,10 +45,8 @@ public class EventoAdapter extends RecyclerView.Adapter<EventoAdapter.EventoView
 
         holder.textViewNombre.setText(evento.getNombre());
 
-        String fecha = evento.getDay() + "/" + evento.getMonth() + "/" + evento.getYear();
-        holder.textViewFecha.setText(fecha);
-
-        holder.textViewTiempo.setText("Tiempo restante pendiente");
+        holder.textViewFecha.setText(FechaUtils.formatearFecha(evento));
+        holder.textViewTiempo.setText(FechaUtils.calcularTiempoRestante(evento));
 
         holder.buttonEliminar.setOnClickListener(view -> {
             if (listener != null) {

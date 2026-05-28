@@ -12,7 +12,7 @@ import com.example.lab5_20220229.models.Evento;
 import com.example.lab5_20220229.storage.EventoStorage;
 
 import java.util.ArrayList;
-import androidx.appcompat.app.AlertDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -62,7 +62,7 @@ public class MainActivity extends AppCompatActivity {
         }
     }
     private void mostrarDialogoEliminar(Evento evento) {
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
                 .setTitle("Eliminar evento")
                 .setMessage("¿Deseas eliminar \"" + evento.getNombre() + "\"?")
                 .setPositiveButton("Eliminar", (dialogInterface, i) -> {
