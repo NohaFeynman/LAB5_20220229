@@ -1,3 +1,39 @@
 <resources>
-    <string name="app_name">lab5_20220229</string>
+
+    <string name="app_name">Recordatorios de Eventos</string>
+
+    <string name="sin_eventos">No hay eventos programados</string>
+
+    <string name="agregar_evento">Agregar evento</string>
+
+    <string name="guardar">Guardar</string>
+
+    <string name="eliminar">Eliminar</string>
+
+    <string name="editar_evento">Editar evento</string>
+
+    <string name="nuevo_evento">Nuevo evento</string>
+
+    <string name="nombre_evento">Nombre del evento</string>
+
+    <string name="seleccionar_fecha">Seleccionar fecha</string>
+
+    <string name="seleccionar_hora">Seleccionar hora</string>
+
+    <string name="periodicidad">Periodicidad</string>
+
+    <string name="unica_vez">Única vez</string>
+
+    <string name="anual">Anual</string>
+
+    <string name="plazo_notificacion">Plazo de notificación</string>
+
+    <string name="una_semana_antes">1 semana antes</string>
+
+    <string name="tres_dias_antes">3 días antes</string>
+
+    <string name="un_dia_antes">1 día antes</string>
+
+    <string name="mismo_dia">El mismo día</string>
+
 </resources>
